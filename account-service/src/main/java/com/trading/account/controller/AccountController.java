@@ -21,8 +21,8 @@ public class AccountController {
     }
 
     @PostMapping
-    public ResponseEntity<AccountResponseDTO> createAccount(@Valid @RequestBody AccountRequestDTO requestDTO) {
-        AccountResponseDTO response = accountService.createAccount(requestDTO);
+    public ResponseEntity<AccountResponseDTO> createAccount(@Valid @RequestBody AccountRequestDTO requestDTO,String userName) {
+        AccountResponseDTO response = accountService.createAccount(requestDTO,userName);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
