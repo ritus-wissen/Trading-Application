@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: trade-service
+
+  # Kafka Consumer Configuration
+  kafka:
+    topic: account-trade
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: trade-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# Custom property for REST communication
+account-service:
+  url: http://localhost:8080/api/accounts/
